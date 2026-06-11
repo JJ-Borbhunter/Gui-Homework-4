@@ -18,7 +18,6 @@ function generate_multiplication_table(x_min, x_max, y_min, y_max) {
 
     // empty the table container and error container for resubmissions or resolved errors
     table_cont.innerHTML = "";
-    log_error("");
 
     // make a table with a nice border
     const table = document.createElement("table");
@@ -148,6 +147,7 @@ $(document).ready(function() {
 
         // original submit onclick but made cleaner by jquery
         submitHandler: function(form) {
+
 
             const x_min = Number($("#min-x").val());
             const x_max = Number($("#max-x").val());
