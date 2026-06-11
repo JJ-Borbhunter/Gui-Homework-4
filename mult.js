@@ -8,6 +8,7 @@ updated by JB on June 8, 2026
 */
 
 
+
 // main function of the application, generates the table
 function generate_multiplication_table(x_min, x_max, y_min, y_max) {
 
@@ -69,6 +70,9 @@ $(document).ready(function() {
     $.validator.addMethod(
         "lessThanOrEqual",
         function(value, element, param) {
+            if(($(param).val() == "")) {
+                return true;
+            }
             return Number(value) <= Number($(param).val());
         },
         "Invalid range. Min is greater than max."
@@ -164,4 +168,25 @@ $(document).ready(function() {
             return false;
         }
     });
+
+    // link minimums and maximums on input 
+    $("#max-x, #min-x").on(
+        "input change",
+        function(form) {
+            if ($("#min-x").val() !== "" &&
+                $("#max-x").val() !== "") {
+                $("#max-x, #min-x").valid();
+            }
+        }
+    );
+
+    $("#max-y, #min-y").on(
+        "input change",
+        function(form) {
+            if ($("#min-y").val() !== "" &&
+                $("#max-y").val() !== "") {
+                $("#max-y, #min-y").valid();
+            }
+        }
+    );
 });
