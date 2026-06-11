@@ -70,7 +70,7 @@ $(document).ready(function() {
     $.validator.addMethod(
         "lessThanOrEqual",
         function(value, element, param) {
-            if(($(param).val() == "")) {
+            if(($(param.trim()).val() == "")) {
                 return true;
             }
             return Number(value) <= Number($(param).val());
@@ -90,6 +90,14 @@ $(document).ready(function() {
         "Range cannot exceed 301 numbers."
     );
 
+    $.validator.addMethod(
+        "integer",
+        function(value, element, param) {
+            return !value.includes('.');
+        },
+        "Value must be an integer."
+    );
+
     // Establish rules for each field.
     $("#mult-form").validate({
 
@@ -100,25 +108,29 @@ $(document).ready(function() {
             min_x: {
                 required: true,
                 number: true,
-                lessThanOrEqual: "#max-x"
+                lessThanOrEqual: "#max-x",
+                integer: true
             },
 
             max_x: {
                 required: true,
                 number: true,
-                rangeSize: ["#min-x", "#max-x"]
+                rangeSize: ["#min-x", "#max-x"],
+                integer: true
             },
 
             min_y: {
                 required: true,
                 number: true,
-                lessThanOrEqual: "#max-y"
+                lessThanOrEqual: "#max-y",
+                integer: true
             },
 
             max_y: {
                 required: true,
                 number: true,
-                rangeSize: ["#min-y", "#max-y"]
+                rangeSize: ["#min-y", "#max-y"],
+                integer: true
             }
         },
 
